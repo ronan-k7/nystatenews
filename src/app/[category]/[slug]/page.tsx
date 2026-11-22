@@ -27,12 +27,11 @@ import ClientS3 from '@/components/ClientS3';
 import ClientS4 from '@/components/ClientS4';
 
 
-<<<<<<< HEAD
+
 // Articles with their own dedicated page folder (e.g. app/puerto-rico/<slug>/page.tsx)
 const CUSTOM_PAGE_SLUGS = ['presidential-clemency-changed-wanda-vazquez-case-public-record'];
 
-=======
->>>>>>> 4e9e823afce633e2f74a28f3453229bfa96f89b9
+
 export async function generateStaticParams() {
   const allData = [
     { category: 'politics', articles: politicsData },
@@ -48,21 +47,16 @@ export async function generateStaticParams() {
 
   ];
 
-  const params = allData.flatMap(({ category, articles }) =>
-<<<<<<< HEAD
-    articles
-      .filter((article) => !CUSTOM_PAGE_SLUGS.includes(article.slug))
-      .map((article) => ({
-        category,
-        slug: article.slug,
-      }))
-=======
-    articles.map((article) => ({
+ 
+const params = allData.flatMap(({ category, articles }) =>
+  articles
+    .filter((article) => !CUSTOM_PAGE_SLUGS.includes(article.slug))
+    .map((article) => ({
       category,
       slug: article.slug,
     }))
->>>>>>> 4e9e823afce633e2f74a28f3453229bfa96f89b9
-  );
+);
+
 
   return params;
 }
