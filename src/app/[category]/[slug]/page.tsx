@@ -25,6 +25,7 @@ import Script from "next/script";
 import ClientS2 from '@/components/ClientS2';
 import ClientS3 from '@/components/ClientS3';
 import ClientS4 from '@/components/ClientS4';
+import ClientS5 from '@/components/ClientS5';
 
 
 
@@ -47,15 +48,15 @@ export async function generateStaticParams() {
 
   ];
 
- 
-const params = allData.flatMap(({ category, articles }) =>
-  articles
-    .filter((article) => !CUSTOM_PAGE_SLUGS.includes(article.slug))
-    .map((article) => ({
-      category,
-      slug: article.slug,
-    }))
-);
+
+  const params = allData.flatMap(({ category, articles }) =>
+    articles
+      .filter((article) => !CUSTOM_PAGE_SLUGS.includes(article.slug))
+      .map((article) => ({
+        category,
+        slug: article.slug,
+      }))
+  );
 
 
   return params;
@@ -311,6 +312,10 @@ export default async function DetailPage({ params }: DetailPageProps) {
   }
   if (slug === 'alina-habba-trump-50-million-deal') {
     return <ClientS4 />
+  }
+
+  if (slug === 'why-second-set-of-pardons-followed-puerto-rico-case') {
+    return <ClientS5 />
   }
 
   return (

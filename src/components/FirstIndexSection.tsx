@@ -24,18 +24,18 @@ const FirstIndexSection: React.FC<Props> = ({ data }) => {
   return (
     <div
       id="first-index-section"
-      style={{ backgroundColor: '#fff', color: '#000', paddingTop: '80px' }}
+      className="first-index-section"
+      style={{ backgroundColor: '#fff', color: '#000' }}
     >
-      <Container fluid>
-        <Row className="align-items-center" style={{ minHeight: '550px' }}>
+      <Container>
+        <Row className="align-items-center first-index-row">
           <Col
             md={6}
             xs={12}
-            className="text-center d-flex flex-column justify-content-center"
+            className="text-center d-flex flex-column justify-content-center py-3 py-md-5 px-3 px-md-2"
             style={{
               backgroundColor: '#fff',
               color: '#000',
-              padding: '40px 20px',
             }}
           >
             <p
@@ -155,32 +155,55 @@ const FirstIndexSection: React.FC<Props> = ({ data }) => {
           <Col
             md={6}
             xs={12}
-            className="d-flex align-items-center justify-content-center"
+            className="d-flex align-items-center justify-content-center pt-0 pb-3 py-md-2 px-3 px-md-2"
             style={{
-              padding: '10px 20px',
               backgroundColor: '#fff',
             }}
           >
+            {/* Desktop image */}
             <div
+              className="d-none d-md-block"
               style={{
                 position: 'relative',
                 width: '100%',
-                height: '100%',
-                maxWidth: '480px',
-                minHeight: '450px',
+                maxWidth: '100%',
+                aspectRatio: '16 / 9',
               }}
             >
               <Image
                 src={data.image}
-             alt={data.title}
-            title={data.title}
+                alt={data.title}
+                title={data.title}
                 fill
                 priority={true}
                 style={{
                   objectFit: 'cover',
                   objectPosition: 'center',
                 }}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="50vw"
+              />
+            </div>
+
+            {/* Mobile image */}
+            <div
+              className="d-block d-md-none w-100"
+              style={{
+                maxWidth: '480px',
+              }}
+            >
+              <Image
+                src={data.image}
+                alt={data.title}
+                title={data.title}
+                width={1200}
+                height={675}
+                priority={true}
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  display: 'block',
+                }}
+                sizes="100vw"
               />
             </div>
           </Col>

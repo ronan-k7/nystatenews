@@ -128,22 +128,24 @@ const HeroImageSection: React.FC<Props> = ({ data }) => {
             </p>
 
             <h2
-              className="text-uppercase mb-3"
+              className="text-uppercase mb-2"
               style={{
                 fontFamily: 'Georgia, serif',
-                fontSize: '22px',
+                fontSize: '17px',
                 fontWeight: 400,
+                lineHeight: 1.3,
               }}
             >
               {data.title}
             </h2>
 
             <p
-              className="mb-3"
+              className="mb-2"
               style={{
                 fontFamily: 'TNYAdobeCaslonPro, Times New Roman, Times, serif',
-                fontSize: '18px',
+                fontSize: '14px',
                 fontWeight: 400,
+                lineHeight: 1.4,
               }}
             >
               {data.shortdescription}
