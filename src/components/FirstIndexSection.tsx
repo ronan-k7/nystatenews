@@ -167,7 +167,7 @@ const FirstIndexSection: React.FC<Props> = ({ data }) => {
                 position: 'relative',
                 width: '100%',
                 maxWidth: '100%',
-                aspectRatio: '16 / 9',
+                aspectRatio: '3 / 2',
               }}
             >
               <Image
@@ -178,7 +178,7 @@ const FirstIndexSection: React.FC<Props> = ({ data }) => {
                 priority={true}
                 style={{
                   objectFit: 'cover',
-                  objectPosition: 'center',
+                  objectPosition: 'center 20%',
                 }}
                 sizes="50vw"
               />
