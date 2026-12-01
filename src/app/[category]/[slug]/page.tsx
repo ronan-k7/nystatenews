@@ -314,9 +314,9 @@ export default async function DetailPage({ params }: DetailPageProps) {
     return <ClientS4 />
   }
 
-  if (slug === 'why-second-set-of-pardons-followed-puerto-rico-case') {
-    return <ClientS5 />
-  }
+  // if (slug === 'why-second-set-of-pardons-followed-puerto-rico-case') {
+  //   return <ClientS5 />
+  // }
 
   return (
     <article>
